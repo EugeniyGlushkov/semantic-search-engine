@@ -109,6 +109,20 @@ spec:
           image: prom/prometheus:latest  # Официальный образ Prometheus
           ports:
             - containerPort: 9090        # Порт, на котором Prometheus слушает внутри контейнера
+          livenessProbe:
+            httpGet:
+              path: /-/healthy
+              port: 9090
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /-/ready
+              port: 9090
+            initialDelaySeconds: 15
+            periodSeconds: 5
+            failureThreshold: 3
           volumeMounts:
             - name: config
               mountPath: /etc/prometheus # Монтируем конфиг в папку /etc/prometheus

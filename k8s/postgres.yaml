@@ -34,6 +34,20 @@ spec:
                   key: postgres-password      # Пароль (ВНИМАНИЕ: для продакшена используйте Secret!).
             - name: POSTGRES_DB
               value: ml_platform   # Имя базы данных, которая будет создана при первом запуске.
+          readinessProbe:
+            exec:
+              command: [ "pg_isready", "-U", "postgres" ]
+            initialDelaySeconds: 15
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 3
+          livenessProbe:
+            exec:
+              command: [ "pg_isready", "-U", "postgres" ]
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
           ports:
             - containerPort: 5432  # Порт, который слушает PostgreSQL внутри контейнера.
           volumeMounts:

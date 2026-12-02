@@ -113,5 +113,14 @@ management:
       percentiles-histogram:
         "[http.server.requests]": true
   endpoint:
+    health:
+      probes:
+        enabled: true
+      group:
+        liveness:
+          include: livenessState
+        readiness:
+          include: readinessState,db
+      show-details: when-authorized
     prometheus:
       enabled: true
