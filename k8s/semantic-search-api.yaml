@@ -8,7 +8,7 @@ metadata:
   labels:
     app: semantic-search-api
 spec:
-  replicas: 1                       # Две реплики для отказоустойчивости
+  replicas: 1
   selector:
     matchLabels:
       app: semantic-search-api
@@ -32,6 +32,22 @@ spec:
           env:
             - name: SPRING_PROFILES_ACTIVE
               value: docker
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            failureThreshold: 2
+            timeoutSeconds: 2
 
           resources:                 # (Опционально) ограничения ресурсов
             requests:

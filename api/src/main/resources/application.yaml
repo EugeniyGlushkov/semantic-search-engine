@@ -49,15 +49,24 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,info,prometheus   # Добавляем prometheus для сбора метрик
+        include: health,info,prometheus
   metrics:
     export:
       prometheus:
-        enabled: true                    # Включаем экспорт в формат Prometheus
+        enabled: true
     distribution:
       percentiles-histogram:
         "[http.server.requests]": true
   endpoint:
+    health:
+      probes:
+        enabled: true
+      group:
+        liveness:
+          include: livenessState
+        readiness:
+          include: readinessState
+      show-details: when-authorized
     prometheus:
       enabled: true
 
